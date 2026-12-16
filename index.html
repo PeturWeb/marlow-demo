@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marlow Grooming Salon · Груминг в Пловдив</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description"content="Професионален груминг с внимание към всяко куче и индивидуално отношение.">
+<meta name="description" content="Професионален груминг с внимание към всяко куче и индивидуално отношение.">
 <meta name="theme-color" content="#edf6f1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22%233d8c69%22%20viewBox%3D%220%200%20100%20100%22%20aria-hidden%3D%22true%22%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2266%22%20rx%3D%2221%22%20ry%3D%2218%22%2F%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2242%22%20rx%3D%229%22%20ry%3D%2211%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2226%22%20rx%3D%229%22%20ry%3D%2212%22%2F%3E%3Cellipse%20cx%3D%2260%22%20cy%3D%2226%22%20rx%3D%229%22%20ry%3D%2212%22%2F%3E%3Cellipse%20cx%3D%2276%22%20cy%3D%2242%22%20rx%3D%229%22%20ry%3D%2211%22%2F%3E%3C%2Fsvg%3E">
 <style>
@@ -77,14 +77,92 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 @media (max-width:760px){.links{display:none}nav .btn-sm{margin-left:auto}.contact{grid-template-columns:1fr}.stats{grid-template-columns:1fr;gap:1.75rem}.chip{font-size:.8125rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{transform:none;transition:opacity .3s ease}.card,.card:hover{transform:none}}
 @media (prefers-reduced-transparency:reduce){nav,.chip{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}}
+/* photos */
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.18))}
+.chip{z-index:1}
+.card.ph{padding:0;overflow:hidden}
+.card.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card.ph .body{padding:1.5rem 1.5rem 1.75rem}
+.card.ph .ico{margin:-2.6rem 0 1rem;position:relative;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.split img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:1.75rem}
+.split .quote{text-align:left}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.02em;color:var(--muted);background:rgba(0,0,0,.05);padding:.3rem .7rem;border-radius:980px}
+.center{text-align:center;margin-top:1rem}
+/* before / after slider: range input drives a clip, keyboard + drag 1:1 */
+.ba-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;margin-top:3rem}
+.ba{--p:50%;position:relative;aspect-ratio:4/3;border-radius:1.75rem;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.08);user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.25)}
+.ba .knob{position:absolute;top:50%;left:var(--p);width:2.75rem;height:2.75rem;margin:-1.375rem 0 0 -1.375rem;border-radius:50%;background:rgba(255,255,255,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;place-items:center;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .15s ease-out;font-size:.9rem;color:var(--ink)}
+.ba:active .knob{transform:scale(1.12)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba input:focus-visible~.knob{outline:3px solid var(--accent);outline-offset:3px}
+.ba .lbl{position:absolute;top:1rem;font-size:.75rem;font-weight:600;padding:.3rem .7rem;border-radius:980px;background:rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none}
+.ba .lbl.l{left:1rem}.ba .lbl.r{right:1rem}
+/* gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(160px,1fr));gap:1rem;margin-top:3rem;height:clamp(360px,48vw,560px)}
+.gal button{border:0;padding:0;border-radius:1.5rem;overflow:hidden;cursor:zoom-in;background:var(--tint)}
+.gal button:first-child{grid-row:span 2}
+.gal button:nth-child(4){grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.gal button:hover img{transform:scale(1.04)}
+.gal button:active{transform:scale(.98)}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1100px);margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(8px)}
+dialog img{width:100%;max-height:86vh;object-fit:contain;border-radius:1.25rem;display:block}
+/* prices */
+.price{background:var(--card);border-radius:1.75rem;box-shadow:0 12px 32px rgba(0,0,0,.05);margin-top:3rem;overflow:hidden}
+.price table{width:100%;border-collapse:collapse;font-size:1rem}
+.price th,.price td{padding:1.1rem 1.5rem;text-align:right;border-bottom:1px solid var(--line)}
+.price th:first-child,.price td:first-child{text-align:left}
+.price thead th{font-size:.8125rem;color:var(--muted);font-weight:500}
+.price td{font-variant-numeric:tabular-nums;font-weight:500}
+.price tr:last-child td{border-bottom:0}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:3rem}
+.rev{background:var(--card);border-radius:1.75rem;padding:2rem;box-shadow:0 12px 32px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:1rem}
+.rev .st{color:var(--accent);letter-spacing:.1em}
+.rev p{font-size:1.0625rem;line-height:1.45}
+.rev cite{font-style:normal;color:var(--muted);font-size:.875rem;margin-top:auto}
+/* hours + booking */
+.hb{display:grid;grid-template-columns:1fr 1.4fr;gap:1.25rem;margin-top:3rem;align-items:start}
+.hours{background:var(--tint);border-radius:1.75rem;padding:2.25rem}
+.hours h3,.book h3{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:1.25rem}
+.hours div{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hours div:last-child{border:0}
+.hours span{color:var(--muted);white-space:nowrap;text-align:right}
+.book{background:var(--card);border-radius:1.75rem;padding:2.25rem;box-shadow:0 12px 32px rgba(0,0,0,.06);display:grid;gap:1rem}
+.book label{display:grid;gap:.4rem;font-size:.8125rem;color:var(--muted);font-weight:500}
+.book .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.book input,.book select{font:inherit;font-size:1rem;color:var(--ink);padding:.8rem 1rem;border-radius:.9rem;border:1px solid var(--line);background:#f5f5f7;appearance:none;-webkit-appearance:none;transition:border-color .2s,background .2s,box-shadow .2s}
+.book select{padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236e6e73' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:.75rem}
+.book input:focus,.book select:focus{outline:0;border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.book fieldset{border:0;display:grid;gap:.5rem}
+.book legend{font-size:.8125rem;color:var(--muted);font-weight:500;margin-bottom:.4rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opts label{display:block;color:var(--ink);font-size:.9375rem}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:block;padding:.55rem 1rem;border-radius:980px;border:1px solid var(--line);background:#f5f5f7;cursor:pointer;transition:transform .1s ease-out,background .2s,color .2s,border-color .2s}
+.opts span:active{transform:scale(.97)}
+.opts input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.book .btn-lg{border:0;cursor:pointer;font:inherit;font-weight:500;margin-top:.5rem}
+.done{display:none;text-align:center;padding:1rem 0}
+.done strong{display:block;font-size:1.5rem;letter-spacing:-.02em;margin:.5rem 0}
+.done .ok{width:3.5rem;height:3.5rem;border-radius:50%;background:var(--tint);color:var(--accent);display:grid;place-items:center;margin:0 auto;font-size:1.5rem}
+.book.sent>*:not(.done){display:none}.book.sent .done{display:block}
+@media (max-width:760px){.split{grid-template-columns:1fr}.split img{aspect-ratio:4/3}.hb{grid-template-columns:1fr}.book .row{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,180px);height:auto}.gal button:first-child{grid-row:auto;grid-column:span 2}.gal button:nth-child(4){grid-column:span 2}.price th,.price td{padding:.9rem 1rem}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="66" rx="21" ry="18"/><ellipse cx="24" cy="42" rx="9" ry="11"/><ellipse cx="40" cy="26" rx="9" ry="12"/><ellipse cx="60" cy="26" rx="9" ry="12"/><ellipse cx="76" cy="42" rx="9" ry="11"/></svg>Marlow</a>
-  <div class="links"><a href="#uslugi">Услуги</a><a href="#za-nas">За нас</a><a href="#kontakt">Контакт</a></div>
-  <a class="btn btn-sm" href="tel:+359893835544">Запази час</a>
+  <div class="links"><a href="#uslugi">Услуги</a><a href="#rezultati">Преди и след</a><a href="#ceni">Цени</a><a href="#otzivi">Отзиви</a><a href="#kontakt">Контакт</a></div>
+  <a class="btn btn-sm" href="#chas">Запази час</a>
 </div></nav>
 
 <header class="wrap">
@@ -92,11 +170,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   <h1 class="reveal">Спокойна грижа.<br>Прекрасен резултат.</h1>
   <p class="sub reveal">Професионален груминг с внимание към всяко куче и индивидуално отношение.</p>
   <div class="cta reveal">
-    <a class="btn btn-lg" href="tel:+359893835544">Обади се · 089 383 5544</a>
-    <a class="link" href="#uslugi">Виж услугите ›</a>
+    <a class="btn btn-lg" href="#chas">Запази час</a>
+    <a class="link" href="tel:+359893835544">Обади се · 089 383 5544 ›</a>
   </div>
-  <div class="hero reveal" role="img" aria-label="Marlow Grooming Salon">
-    <div class="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="66" rx="21" ry="18"/><ellipse cx="24" cy="42" rx="9" ry="11"/><ellipse cx="40" cy="26" rx="9" ry="12"/><ellipse cx="60" cy="26" rx="9" ry="12"/><ellipse cx="76" cy="42" rx="9" ry="11"/></svg></div>
+  <div class="hero reveal">
+    <img src="img/u-1760596687383-887f0eeae71b.jpg" alt="Куче по време на груминг" fetchpriority="high">
     <div class="chip a"><b>★ 5,0</b> · 78 отзива в Google</div>
     <div class="chip b">📍 ж.к. Тракия</div>
   </div>
@@ -111,20 +189,103 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <section id="uslugi"><div class="wrap">
   <h2 class="reveal">Всичко, от което<br>има нужда любимецът ви.</h2>
   <div class="grid">
-    <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></div><h3>Подстригване и оформяне</h3><p>Прическа според породата, типа козина и вашите желания.</p></article>
-    <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div><h3>Къпане и подсушаване</h3><p>Подходяща козметика и внимателно сушене за мека, чиста козина.</p></article>
-    <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6 5.6 1.9-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9z"/></svg></div><h3>Хигиена</h3><p>Нокти, уши и лапи. Малките неща, които правят голяма разлика.</p></article>
-    <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><h3>Спокойствие</h3><p>Без бързане и със съобразяване с характера на всеки любимец.</p></article>
+    <article class="card ph reveal"><img src="img/u-1603741745244-07111d102dda.jpg" alt="" loading="lazy"><div class="body"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></div><h3>Подстригване и оформяне</h3><p>Прическа според породата, типа козина и вашите желания.</p></div></article>
+    <article class="card ph reveal"><img src="img/u-1583534778255-5d67d3dcf95d.jpg" alt="" loading="lazy"><div class="body"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div><h3>Къпане и подсушаване</h3><p>Подходяща козметика и внимателно сушене за мека, чиста козина.</p></div></article>
+    <article class="card ph reveal"><img src="img/u-1534361960057-19889db9621e.jpg" alt="" loading="lazy"><div class="body"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6 5.6 1.9-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9z"/></svg></div><h3>Хигиена</h3><p>Нокти, уши и лапи. Малките неща, които правят голяма разлика.</p></div></article>
+    <article class="card ph reveal"><img src="img/u-1560807707-8cc77767d783.jpg" alt="" loading="lazy"><div class="body"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><h3>Спокойствие</h3><p>Без бързане и със съобразяване с характера на всеки любимец.</p></div></article>
   </div>
 </div></section>
 
-<section id="za-nas" class="about"><div class="wrap">
+<section id="rezultati" class="about"><div class="wrap">
+  <h2 class="reveal">Преди и след.</h2>
+  <p class="lead reveal">Плъзнете, за да видите разликата.</p>
+  <div class="ba-grid">
+    <div class="ba reveal">
+      <img src="img/u-1678153184494-1f6fc14a673d.jpg" alt="След груминг" loading="lazy">
+      <img class="before" src="img/u-1610588267838-0f51f65b8f03.jpg" alt="Преди груминг" loading="lazy">
+      <span class="lbl l">Преди</span><span class="lbl r">След</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Сравнение преди и след">
+      <span class="line"></span><span class="knob">‹ ›</span>
+    </div>
+    <div class="ba reveal">
+      <img src="img/u-1772437883387-8076cf660c65.jpg" alt="След груминг" loading="lazy">
+      <img class="before" src="img/u-1779628048017-0fc2f4dcdb74.jpg" alt="Преди груминг" loading="lazy">
+      <span class="lbl l">Преди</span><span class="lbl r">След</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Сравнение преди и след">
+      <span class="line"></span><span class="knob">‹ ›</span>
+    </div>
+  </div>
+  <p class="center"><span class="tag">Примерни снимки</span></p>
+</div></section>
+
+<section id="za-nas"><div class="wrap split">
+  <img class="reveal" src="img/u-1583987303344-1f553edc7f11.jpg" alt="" loading="lazy">
   <p class="quote reveal">При <em>Marlow</em> няма поточна линия. Всяко куче получава време, търпение и прическа, съобразена с него.</p>
 </div></section>
 
-<section id="kontakt"><div class="wrap">
+<section id="galeriya" class="about"><div class="wrap">
+  <h2 class="reveal">Нашите клиенти.</h2>
+  <div class="gal reveal">
+    <button type="button" aria-label="Увеличи снимката"><img src="img/u-1588269845464-8993565cac3a.jpg" alt="Куче след груминг" loading="lazy"></button><button type="button" aria-label="Увеличи снимката"><img src="img/u-1605197161470-d0261cac6767.jpg" alt="Куче след груминг" loading="lazy"></button><button type="button" aria-label="Увеличи снимката"><img src="img/u-1709771818873-57feeea88f41.jpg" alt="Куче след груминг" loading="lazy"></button><button type="button" aria-label="Увеличи снимката"><img src="img/u-1719464454959-9cf304ef4774.jpg" alt="Куче след груминг" loading="lazy"></button>
+  </div>
+  <dialog id="lb"><img alt=""></dialog>
+</div></section>
+
+<section id="ceni"><div class="wrap">
+  <h2 class="reveal">Цени.</h2>
+  <p class="lead reveal">Според размера на любимеца.</p>
+  <div class="price reveal"><table>
+    <thead><tr><th>Услуга</th><th>Малко куче</th><th>Средно</th><th>Голямо</th></tr></thead>
+    <tbody>
+      <tr><td>Цялостен груминг</td><td>€25</td><td>€35</td><td>€50</td></tr>
+      <tr><td>Къпане и сушене</td><td>€15</td><td>€20</td><td>€30</td></tr>
+      <tr><td>Нокти, уши и лапи</td><td>€8</td><td>€10</td><td>€12</td></tr>
+      
+    </tbody>
+  </table></div>
+  <p class="center"><span class="tag">Примерни цени</span></p>
+</div></section>
+
+<section id="otzivi" class="about"><div class="wrap">
+  <h2 class="reveal">Какво казват клиентите.</h2>
+  <p class="lead reveal">★ 5,0 от 78 отзива в Google</p>
+  <div class="revs">
+    <figure class="rev reveal"><span class="st" aria-label="5 звезди">★★★★★</span><p>„Рой беше доста заплетен, а си го взех подстриган, пухкав и щастлив 🙂“</p><cite>Petar · Google</cite></figure>
+    <figure class="rev reveal"><span class="st" aria-label="5 звезди">★★★★★</span><p>„Изключително доволни сме от всичко – отношение, качество, цени! Препоръчвам!“</p><cite>Maffy · Google</cite></figure>
+    <figure class="rev reveal"><span class="st" aria-label="5 звезди">★★★★★</span><p>„Изключително мило и добро отношение. Препоръчвам с четири лапи и ще посетим отново!“</p><cite>Вълка · Google</cite></figure>
+  </div>
+  <p class="center reveal"><a class="link" href="https://www.google.com/maps/place/?q=place_id:ChIJmTvBYAnRrBQRHn0g5lrufBs" target="_blank" rel="noopener">Всички отзиви в Google ›</a></p>
+</div></section>
+
+<section id="chas"><div class="wrap">
   <h2 class="reveal">Запазете час.</h2>
-  <p class="lead reveal">Обадете се или пишете. Ще намерим удобен час за вас.</p>
+  <p class="lead reveal">Изберете услуга и удобен ден. Ще ви се обадим за потвърждение.</p>
+  <div class="hb">
+    <div class="hours reveal"><h3>Работно време</h3>
+      <div>Понеделник – Петък<span>9:00 – 18:00</span></div><div>Събота<span>10:00 – 15:00</span></div><div>Неделя<span>Почивен ден</span></div>
+    </div>
+    <form class="book reveal" novalidate>
+      <h3>Онлайн заявка</h3>
+      <label>Порода<select required><option>Малтийска болонка</option><option>Пудел</option><option>Померан</option><option>Йоркширски териер</option><option>Ши тцу</option><option>Бишон фризе</option><option>Голдън ретривър</option><option>Котка</option><option>Друга порода</option></select></label>
+      <fieldset><legend>Услуга</legend><div class="opts">
+        <label><input type="radio" name="svc" checked><span>Подстригване и оформяне</span></label><label><input type="radio" name="svc" ><span>Къпане и подсушаване</span></label><label><input type="radio" name="svc" ><span>Хигиена</span></label>
+      </div></fieldset>
+      <div class="row">
+        <label>Ден<input type="date" required></label>
+        <label>Час<select><option>9:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select></label>
+      </div>
+      <div class="row">
+        <label>Име<input type="text" autocomplete="name" placeholder="Вашето име"></label>
+        <label>Телефон<input type="tel" autocomplete="tel" placeholder="08X XXX XXXX"></label>
+      </div>
+      <button class="btn btn-lg" type="submit">Изпрати заявка</button>
+      <div class="done" role="status"><div class="ok">✓</div><strong>Благодарим!</strong><p>Ще се свържем с вас за потвърждение.</p></div>
+    </form>
+  </div>
+</div></section>
+
+<section id="kontakt" class="about"><div class="wrap">
+  <h2 class="reveal">Как да ни намерите.</h2>
   <div class="contact">
     <dl class="info reveal">
       <div><dt>Телефон</dt><dd><a href="tel:+359893835544">089 383 5544</a></dd></div>
@@ -138,12 +299,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <footer><div class="wrap">
   <span>© 2026 Marlow Grooming Salon · ж.к. Тракия, бл. 13А, Пловдив</span>
-  <span>Демо концепция, направена по публична информация</span>
+  <span>Демо концепция, направена по публична информация · Снимки: Unsplash</span>
 </div></footer>
 
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// before/after: the range input tracks the pointer 1:1 and works with the keyboard
+document.querySelectorAll('.ba input').forEach(r=>r.addEventListener('input',()=>r.parentElement.style.setProperty('--p',r.value+'%')));
+const lb=document.getElementById('lb');
+document.querySelectorAll('.gal button').forEach(b=>b.addEventListener('click',()=>{lb.querySelector('img').src=b.querySelector('img').src;lb.showModal()}));
+lb.addEventListener('click',()=>lb.close());
+const d=document.querySelector('.book input[type=date]');d.min=new Date().toISOString().slice(0,10);
+// demo only: nothing is sent
+document.querySelector('.book').addEventListener('submit',e=>{e.preventDefault();e.target.classList.add('sent')});
 </script>
 </body>
 </html>
